@@ -1,0 +1,373 @@
+/* ============================= */
+/* ✨ GLOBAL DREAMY BACKGROUND  */
+/* ============================= */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Cinzel', serif;
+  background: linear-gradient(135deg, #1a001f, #2d0036, #3f004a);
+  overflow-x: hidden;
+  color: #fff;
+}
+
+/* Soft royal glow overlay */
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,192,203,0.15), transparent 40%),
+              radial-gradient(circle at 70% 70%, rgba(255,215,0,0.12), transparent 40%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============================= */
+/* ✨ PAGE TRANSITION EFFECT     */
+/* ============================= */
+
+.page {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  transition: all 0.8s ease;
+}
+
+.page.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ============================= */
+/* 🌸 FLOWER TILE STYLING       */
+/* ============================= */
+
+.flower-tile {
+  position: relative;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 15px rgba(255, 182, 193, 0.2);
+}
+
+/* Hover magical glow */
+.flower-tile:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 192, 203, 0.5),
+              0 0 40px rgba(255, 215, 0, 0.4);
+}
+
+/* ============================= */
+/* 👑 SERIAL NUMBER TAB         */
+/* (AUTO SHOW ON TILE CLICK)    */
+/* ============================= */
+
+.serial-tab {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: linear-gradient(45deg, #ffd700, #ff69b4);
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.4s ease;
+}
+
+/* When active */
+.flower-tile.active .serial-tab {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ============================= */
+/* ✨ BUTTONS ROYAL STYLE        */
+/* ============================= */
+
+button {
+  background: linear-gradient(45deg, #ff69b4, #ffd700);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+}
+
+/* ============================= */
+/* ✨ GLITTER PARTICLE LAYER     */
+/* ============================= */
+
+#glitter-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Individual glitter particle */
+.glitter {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #fff, #ffd700);
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: float 6s infinite linear;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* ============================= */
+/* ✨ FINAL PAGE DREAM EFFECT    */
+/* ============================= */
+
+.final-page {
+  text-align: center;
+  padding: 60px 20px;
+  background: radial-gradient(circle, rgba(255,215,0,0.2), transparent 70%);
+  animation: glowPulse 4s infinite alternate;
+}
+
+@keyframes glowPulse {
+  from {
+    box-shadow: 0 0 40px rgba(255, 182, 193, 0.4);
+  }
+  to {
+    box-shadow: 0 0 70px rgba(255, 215, 0, 0.7);
+  }
+}
+
+/* ============================= */
+/* ✨ SMOOTH SCROLL              */
+/* ============================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+/* Welcome */
+.welcome-page {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom right, #fbc2eb, #a6c1ee);
+}
+
+.welcome-container {
+    text-align: center;
+}
+
+.welcome-container button {
+    padding: 15px 40px;
+    border-radius: 30px;
+    border: none;
+    background: hotpink;
+    color: white;
+    cursor: pointer;
+}
+
+/* Puzzle */
+.puzzle-page {
+    background: linear-gradient(to bottom right, #fbc2eb, #a6c1ee);
+}
+
+/* DO NOT TOUCH POSITIONING */
+.frame {
+    width: 1000px;
+    height: 800px;
+    position: relative;
+    margin: auto;
+}
+
+.circle-container {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    left: 250px;
+    top: 150px;
+}
+
+.circle-bg {
+    width: 500px;
+    height: 500px;
+    position: absolute;
+}
+
+.tile {
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.outer { width: 57px; height: 57px; }
+.inner { width: 55px; height: 55px; }
+
+.tile:hover { transform: scale(1.1); }
+
+.glow {
+    box-shadow: 0 0 20px gold;
+    border-radius: 50%;
+}
+
+@keyframes shake {
+0%{transform:translateX(0)}
+25%{transform:translateX(-5px)}
+50%{transform:translateX(5px)}
+75%{transform:translateX(-5px)}
+100%{transform:translateX(0)}
+}
+
+.shake { animation: shake 0.4s; }
+
+#showSerial {
+    display:block;
+    margin:20px auto;
+}
+
+#serialDisplay {
+    text-align:center;
+    font-weight:bold;
+}
+
+.cryptic-note {
+    text-align:center;
+    padding:15px;
+    font-style:italic;
+    opacity:0.7;
+}
+
+/* Glitter */
+#glitterCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Final */
+.final-page {
+    height:100vh;
+    background:url("images/message-bg.png");
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.final-message {
+    background:rgba(255,255,255,0.85);
+    padding:40px;
+    border-radius:20px;
+}
+
+/* ============================= */
+/* 👑 DREAMY FINAL PAGE FIX     */
+/* ============================= */
+
+.final-page {
+    height:100vh;
+    background:url("images/message-bg.png");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Dark royal gradient overlay */
+.final-overlay {
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle at center,
+        rgba(0,0,0,0.2) 0%,
+        rgba(0,0,0,0.5) 70%);
+    backdrop-filter: blur(4px);
+}
+
+/* Glass royal message box */
+.final-message {
+    position:relative;
+    z-index:2;
+    max-width:600px;
+    text-align:center;
+    padding:50px 60px;
+    border-radius:30px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color:white;
+    font-size:22px;
+    line-height:1.6;
+    box-shadow:
+        0 0 40px rgba(255,215,0,0.4),
+        0 0 80px rgba(255,105,180,0.2);
+    animation: fadeInGlow 2s ease forwards;
+}
+
+/* Soft text glow */
+.final-message {
+    text-shadow:
+        0 0 10px rgba(255,255,255,0.8),
+        0 0 20px rgba(255,192,203,0.6);
+}
+
+/* Fade + glow animation */
+@keyframes fadeInGlow {
+    from {
+        opacity:0;
+        transform:translateY(30px) scale(0.95);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+

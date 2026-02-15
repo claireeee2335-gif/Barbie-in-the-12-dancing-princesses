@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Hello Princess</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="welcome-page">
+
+<div class="welcome-container">
+    <h1>Hello Princess 👑</h1>
+    <button id="enterBtn">Click to Enter</button>
+</div>
+
+<script>
+window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+});
+
+document.getElementById("enterBtn").addEventListener("click", function() {
+    document.body.classList.remove("loaded");
+    setTimeout(() => {
+        window.location.href = "secret.html";
+    }, 600);
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+

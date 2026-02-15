@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Secret Garden</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="final-page">
+
+<div class="final-overlay"></div>
+
+<div class="final-message">
+✨ The petals found their perfect rhythm ✨<br><br>
+And in their dance, they whispered your name.<br>
+A garden blooms only for hearts as gentle as yours… 🌸<br><br>
+You listened, you believed and magic answered back. Thank you for playing My Sweet Princess 👑💖
+</div>
+
+<audio id="bgMusic" autoplay loop>
+    <source src="music/bg-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+});
+
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.6;
+
+document.body.addEventListener("click", function(){
+    bgMusic.play();
+}, { once:true });
+</script>
+
+</body>
+</html>
+
+
+
